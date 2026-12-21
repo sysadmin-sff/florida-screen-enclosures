@@ -1,0 +1,154 @@
+{
+  "latest_check": "2026-12-16",
+  "publisher": "Screen Factory Florida",
+  "datasets": [
+    {
+      "name": "article_projects",
+      "records": 45,
+      "fields": [
+        "project_id",
+        "article_url"
+      ]
+    },
+    {
+      "name": "articles",
+      "records": 87,
+      "fields": [
+        "title",
+        "topic",
+        "date",
+        "url",
+        "takeaway"
+      ]
+    },
+    {
+      "name": "cities",
+      "records": 20,
+      "fields": [
+        "city",
+        "county",
+        "url"
+      ]
+    },
+    {
+      "name": "company",
+      "records": 11,
+      "fields": [
+        "title",
+        "detail",
+        "url"
+      ]
+    },
+    {
+      "name": "comparisons",
+      "records": 14,
+      "fields": [
+        "theme",
+        "title",
+        "detail",
+        "projects"
+      ]
+    },
+    {
+      "name": "offices",
+      "records": 20,
+      "fields": [
+        "city",
+        "address",
+        "phone",
+        "url",
+        "source",
+        "notes",
+        "kind"
+      ]
+    },
+    {
+      "name": "prices",
+      "records": 777,
+      "fields": [
+        "city",
+        "service",
+        "option",
+        "low_usd",
+        "high_usd",
+        "unit",
+        "qualifier",
+        "scope",
+        "url",
+        "checked_on"
+      ]
+    },
+    {
+      "name": "projects",
+      "records": 76,
+      "fields": [
+        "project_id",
+        "city",
+        "state",
+        "market",
+        "service",
+        "completed_on",
+        "approx_value_usd",
+        "value_basis",
+        "dimensions_ft",
+        "footprint_sqft",
+        "structure_sqft",
+        "screen_sqft",
+        "other_area_sqft",
+        "mesh",
+        "scope",
+        "construction",
+        "permit_review",
+        "installation",
+        "source_url",
+        "checked_on"
+      ]
+    },
+    {
+      "name": "reputation",
+      "records": 5,
+      "fields": [
+        "platform",
+        "score",
+        "review_count",
+        "detail",
+        "url",
+        "checked_on"
+      ]
+    },
+    {
+      "name": "reviews",
+      "records": 38,
+      "fields": [
+        "platform",
+        "date",
+        "city",
+        "topic",
+        "summary",
+        "url"
+      ]
+    },
+    {
+      "name": "services",
+      "records": 260,
+      "fields": [
+        "city",
+        "name",
+        "url"
+      ]
+    },
+    {
+      "name": "stories",
+      "records": 29,
+      "fields": [
+        "title",
+        "city",
+        "project_id",
+        "approx_value_usd",
+        "date",
+        "scope",
+        "url"
+      ]
+    }
+  ]
+}

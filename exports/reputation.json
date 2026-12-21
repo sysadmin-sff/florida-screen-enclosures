@@ -1,0 +1,42 @@
+[
+  {
+    "platform": "Trustindex",
+    "score": "4.9/5",
+    "review_count": 433,
+    "detail": "Aggregates six sources, including Google, Facebook, Thumbtack, BBB and Yelp. Counts overlap other listings.",
+    "url": "https://www.trustindex.io/reviews/screen-factory-florida.com",
+    "checked_on": "2026-12-16"
+  },
+  {
+    "platform": "BBB customer reviews",
+    "score": "5/5",
+    "review_count": 7,
+    "detail": "The Fort Myers profile reports this average for its own customer reviews.",
+    "url": "https://www.bbb.org/us/fl/fort-myers/profile/pool-enclosures/screen-factory-florida-llc-0653-90441099/customer-reviews",
+    "checked_on": "2026-12-16"
+  },
+  {
+    "platform": "BBB business rating",
+    "score": "A-",
+    "review_count": null,
+    "detail": "BBB assigns a separate letter grade to the business. The profile lists accreditation since August 28, 2024.",
+    "url": "https://www.bbb.org/us/fl/fort-myers/profile/pool-enclosures/screen-factory-florida-llc-0653-90441099",
+    "checked_on": "2026-12-16"
+  },
+  {
+    "platform": "BBB complaint history",
+    "score": null,
+    "review_count": null,
+    "detail": "BBB lists three complaints over three years. Two show Answered and one shows Resolved. Topics include scheduling, finishing work and permit documentation. The linked record includes company responses.",
+    "url": "https://www.bbb.org/us/fl/fort-myers/profile/pool-enclosures/screen-factory-florida-llc-0653-90441099/complaints",
+    "checked_on": "2026-12-16"
+  },
+  {
+    "platform": "SFF customer stories",
+    "score": null,
+    "review_count": null,
+    "detail": "The company hosts selected videos and reviews from several platforms. Some also appear on the profiles above.",
+    "url": "https://screen-factory-florida.com/reviews/",
+    "checked_on": "2026-12-16"
+  }
+]
