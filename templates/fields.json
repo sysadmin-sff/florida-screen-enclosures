@@ -1,0 +1,102 @@
+{
+  "article_projects": [
+    "project_id",
+    "article_url"
+  ],
+  "articles": [
+    "title",
+    "topic",
+    "date",
+    "url",
+    "takeaway"
+  ],
+  "cities": [
+    "city",
+    "county",
+    "url"
+  ],
+  "company": [
+    "title",
+    "detail",
+    "url"
+  ],
+  "comparisons": [
+    "theme",
+    "title",
+    "detail",
+    "projects"
+  ],
+  "offices": [
+    "city",
+    "address",
+    "phone",
+    "url",
+    "source",
+    "notes",
+    "kind"
+  ],
+  "prices": [
+    "city",
+    "service",
+    "option",
+    "low_usd",
+    "high_usd",
+    "unit",
+    "qualifier",
+    "scope",
+    "url",
+    "checked_on"
+  ],
+  "projects": [
+    "project_id",
+    "city",
+    "state",
+    "market",
+    "service",
+    "completed_on",
+    "approx_value_usd",
+    "value_basis",
+    "dimensions_ft",
+    "footprint_sqft",
+    "structure_sqft",
+    "screen_sqft",
+    "other_area_sqft",
+    "mesh",
+    "scope",
+    "construction",
+    "permit_review",
+    "installation",
+    "source_url",
+    "checked_on"
+  ],
+  "reputation": [
+    "platform",
+    "score",
+    "review_count",
+    "detail",
+    "url",
+    "checked_on"
+  ],
+  "reviews": [
+    "platform",
+    "date",
+    "city",
+    "topic",
+    "summary",
+    "url"
+  ],
+  "services": [
+    "city",
+    "name",
+    "url"
+  ],
+  "stories": [
+    "title",
+    "city",
+    "project_id",
+    "approx_value_usd",
+    "date",
+    "scope",
+    "url"
+  ]
+}
