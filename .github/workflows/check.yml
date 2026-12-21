@@ -1,0 +1,16 @@
+name: Check project data
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -I tools/build.py --check
+      - run: python3 -I tools/test_prices.py
+      - run: python3 -I tools/test_projects.py
+      - run: python3 -I tools/test_sync.py

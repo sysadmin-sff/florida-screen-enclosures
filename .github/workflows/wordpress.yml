@@ -1,0 +1,74 @@
+name: Sync SFF WordPress
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+    inputs:
+      create_pr:
+        description: 'Create a review pull request if there are changes'
+        required: false
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: sff-wordpress
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      && (github.event_name == 'workflow_dispatch' || vars.SFF_SYNC_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check for an open catalog review
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          count=$(gh pr list --state open --base "$BASE" --limit 100 --json headRefName,isCrossRepository --jq '[.[] | select(.isCrossRepository == false and (.headRefName | startswith("sff-sync/")))] | length')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [[ "$count" != 0 ]]; then
+            echo 'A catalog update is open. Review it first. The following run will pick up subsequent changes.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Read public records and check generated files
+        if: steps.pending.outputs.count == '0'
+        id: catalog
+        run: |
+          set -euo pipefail
+          python3 -I tools/build.py --check
+          python3 -I tools/test_prices.py
+          python3 -I tools/test_projects.py
+          python3 -I tools/test_sync.py
+          python3 -I tools/sync.py --apply --summary "$RUNNER_TEMP/sff-review.md"
+          python3 -I tools/build.py --check
+          cat "$RUNNER_TEMP/sff-review.md" >> "$GITHUB_STEP_SUMMARY"
+          git add -- data/projects.csv data/articles.csv data/prices.csv sync/tracked.json sync/review.csv README.md docs exports index.html
+          if ! git diff --cached --quiet; then
+            echo 'changed=yes' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Create a separate review branch and pull request
+        if: >-
+          steps.catalog.outputs.changed == 'yes'
+          && (github.event_name == 'schedule' || inputs.create_pr == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          branch="sff-sync/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public WordPress catalog and review queue'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$branch"
+          gh pr create --base "$BASE" --head "$branch" --title 'Review SFF WordPress catalog changes' --body-file "$RUNNER_TEMP/sff-review.md"
